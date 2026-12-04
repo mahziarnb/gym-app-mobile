@@ -5,6 +5,7 @@ A hand-coded, mobile-first user interface prototype for a fitness and personal c
 > **Note:** This repository focuses purely on frontend UI/UX implementation, mobile-first layouts, and clean utility-first styling (no backend integration; uses placeholder data). It includes a custom interactive **Mobile Frame Preview Hub** (`index.html`) so all screens can be explored cleanly on desktop browsers.
 
 🔗 **[Open Interactive Live Preview](https://mahziarnb.github.io/gym-app-mobile/)**
+<img width="967" height="765" alt="image" src="https://github.com/user-attachments/assets/3630cc47-c776-4200-a49a-2fe5b1e16896" />
 
 ---
 
