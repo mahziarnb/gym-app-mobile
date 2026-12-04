@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gymino — Mobile UI Prototype</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col lg:flex-row items-center justify-center gap-10 p-6">
+
+  <!-- Sidebar / Screen Selector -->
+  <div class="w-full max-w-md space-y-6">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Mobile UI Prototype</span>
+      <h1 class="text-3xl font-bold mt-1">Gymino App Screens</h1>
+      <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+        Hand-coded mobile-first UI built with Tailwind CSS & Vanilla JS. Select any screen below to preview it inside the mobile frame.
+      </p>
+    </div>
+
+    <div id="menu" class="space-y-4">
+      <div>
+        <p class="text-xs font-medium text-slate-500 uppercase mb-2">Start & Onboarding</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-src="splash.html" class="screen-btn active-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">
+            1. Splash Screen
+          </button>
+          <button data-src="athleteOnboarding.html" class="screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+            2. Onboarding
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs font-medium text-slate-500 uppercase mb-2">Athlete Flow</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-src="athleteHome.html" class="screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+            3. Athlete Home
+          </button>
+          <button data-src="activeWorkoutPlan.html" class="screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+            4. Active Workout
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs font-medium text-slate-500 uppercase mb-2">Coach & Discovery Flow</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-src="coachDiscovery.html" class="screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+            5. Coach Discovery
+          </button>
+          <button data-src="coachProfileDetail.html" class="screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+            6. Coach Profile
+          </button>
+          <button data-src="programBuilder.html" class="screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+            7. Program Builder
+          </button>
+          <button data-src="studentManagement.html" class="screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+            8. Student Mgmt
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-slate-800/80">
+      <span id="current-file">Viewing: splash.html</span>
+      <a id="raw-link" href="splash.html" target="_blank" class="text-sky-400 hover:underline">
+        Open raw page ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Phone Frame -->
+  <div class="relative w-[390px] h-[810px] rounded-[44px] border-[10px] border-slate-800 bg-slate-900 shadow-2xl overflow-hidden shrink-0">
+    <iframe id="preview-frame" src="splash.html" class="w-full h-full border-0 bg-white"></iframe>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.screen-btn');
+    const frame = document.getElementById('preview-frame');
+    const currentFile = document.getElementById('current-file');
+    const rawLink = document.getElementById('raw-link');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const file = btn.getAttribute('data-src');
+        frame.src = file;
+        currentFile.textContent = `Viewing: ${file}`;
+        rawLink.href = file;
+
+        buttons.forEach((b) => {
+          b.className = 'screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition';
+        });
+        btn.className = 'screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-sky-500/20 text-sky-300 border border-sky-500/40 transition';
+      });
+    });
+  </script>
+</body>
+</html>
