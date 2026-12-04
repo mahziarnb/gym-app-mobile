@@ -70,18 +70,14 @@
     <iframe id="preview-frame" src="splash.html" class="w-full h-full border-0 bg-white"></iframe>
   </div>
 
-  <script>
+<script>
     const buttons = document.querySelectorAll('.screen-btn');
     const frame = document.getElementById('preview-frame');
-    const currentFile = document.getElementById('current-file');
-    const rawLink = document.getElementById('raw-link');
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const file = btn.getAttribute('data-src');
         frame.src = file;
-        currentFile.textContent = `Viewing: ${file}`;
-        rawLink.href = file;
 
         buttons.forEach((b) => {
           b.className = 'screen-btn text-left px-3 py-2.5 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition';
@@ -90,5 +86,6 @@
       });
     });
   </script>
+  
 </body>
 </html>
